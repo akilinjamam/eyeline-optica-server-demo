@@ -29,6 +29,7 @@ import { ProductRoutes } from "../../modules/fcb/product/product.route";
 import { SupplierRoutes } from "../../modules/fcb/supplier/supplier.route";
 import { CustomerFcbRoutes } from "../../modules/fcb/customer/customer.route";
 import { StockRoutes } from "../../modules/fcb/stock/stock.route";
+import { SalesRoutes } from "../../modules/fcb/slaes/sales.route";
 
 const router = express.Router();
 
@@ -152,6 +153,10 @@ const allRoutes = [
   {
     path: "/fcb-stock",
     route: StockRoutes,
+  },
+  {
+    path: "/fcb-sales",
+    route: SalesRoutes,
   },
 ];
 
