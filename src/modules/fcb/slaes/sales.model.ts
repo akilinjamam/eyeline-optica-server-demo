@@ -3,7 +3,7 @@ import { IFcbSale, IFcbSaleItem } from "./sales.interface";
 
 const saleItemSchema = new Schema<IFcbSaleItem>(
   {
-    product: { type: Schema.Types.ObjectId, ref: "Product", required: true },
+    product: { type: Schema.Types.ObjectId, ref: "FcbProduct", required: true },
     quantity: { type: Number, required: true, min: 0.01 },
     sellingPrice: { type: Number, required: true, min: 0 },
     costPriceAtSale: { type: Number, required: true, min: 0 },

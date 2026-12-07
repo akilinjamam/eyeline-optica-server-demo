@@ -35,15 +35,18 @@ const getSingleProduct = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-// const updateProduct = catchAsync(async (req: Request, res: Response) => {
-//   const result = await ProductServices.updateProduct(req.params.id as string, req.body);
-//   sendResponse(res, {
-//     statusCode: 200,
-//     success: true,
-//     message: 'Product updated successfully',
-//     data: result,
-//   });
-// });
+const updateProduct = catchAsync(async (req: Request, res: Response) => {
+  const result = await ProductServices.updateProduct(
+    req.params.id as string,
+    req.body,
+  );
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Product updated successfully",
+    data: result,
+  });
+});
 
 const deleteProduct = catchAsync(async (req: Request, res: Response) => {
   const result = await ProductServices.deleteProduct(req.params.id as string);
@@ -59,6 +62,6 @@ export const ProductControllers = {
   createProduct,
   getAllProducts,
   getSingleProduct,
-  // updateProduct,
+  updateProduct,
   deleteProduct,
 };

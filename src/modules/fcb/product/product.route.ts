@@ -20,11 +20,13 @@ router.get("/get-fcb-product", ProductControllers.getAllProducts);
 // Accepts either MongoDB ObjectId or product slug
 router.get("/get-fcb-product-id/:id", ProductControllers.getSingleProduct);
 
-// router.patch(
-// 	"/update-fcb-product-id/:id",
-// 	validateRequest(ProductValidations.updateProductValidationSchema),
-// 	ProductControllers.updateProduct
-// );
+router.patch(
+  "/update-fcb-product-id/:id",
+  // validateRequest(ProductValidations.updateProductValidationSchema),
+  upload.any(),
+  combineImagesWithTextDataForCloth,
+  ProductControllers.updateProduct,
+);
 
 router.delete("/delete-fcb-product-id/:id", ProductControllers.deleteProduct);
 

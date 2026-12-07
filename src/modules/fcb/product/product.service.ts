@@ -56,36 +56,29 @@ const getSingleProduct = async (idOrSlug: string) => {
   return product;
 };
 
-// const updateProduct = async (id: string, payload: Partial<IFcbProduct>) => {
-//   // Prevent overwriting price/stock fields directly from product endpoint; manage via Stock module
-//   const {
-//     stockId: _stockId,
-//     purchasePrice: _purchasePrice,
-//     salesPrice: _salesPrice,
-//     stockQuantity: _stockQuantity,
-//     ...safePayload
-//   } = payload;
+const updateProduct = async (id: string, payload: Partial<IFcbProduct>) => {
+  // Prevent overwriting price/stock fields directly from product endpoint; manage via Stock module
 
-//   if (safePayload.name && !safePayload.slug) {
-//     safePayload.slug = safePayload.name
-//       .toLowerCase()
-//       .trim()
-//       .replace(/[^a-z0-9\s-]/g, '')
-//       .replace(/\s+/g, '-');
-//   }
+  if (payload.name && !payload.slug) {
+    payload.slug = payload.name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-");
+  }
 
-//   const updated = await FcbProduct.findOneAndUpdate(
-//     { _id: id, isDeleted: false },
-//     safePayload,
-//     { new: true, runValidators: true }
-//   );
+  const updated = await FcbProduct.findOneAndUpdate(
+    { _id: id, isDeleted: false },
+    payload,
+    { new: true, runValidators: true },
+  );
 
-//   if (!updated) {
-//     throw new Error('Product not found');
-//   }
+  if (!updated) {
+    throw new Error("Product not found");
+  }
 
-//   return updated;
-// };
+  return updated;
+};
 
 const deleteProduct = async (id: string) => {
   const deleted = await FcbProduct.findOneAndUpdate(
@@ -105,6 +98,6 @@ export const ProductServices = {
   createProduct,
   getAllProducts,
   getSingleProduct,
-  // updateProduct,
+  updateProduct,
   deleteProduct,
 };

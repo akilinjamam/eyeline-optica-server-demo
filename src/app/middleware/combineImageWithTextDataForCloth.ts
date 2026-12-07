@@ -21,14 +21,37 @@ const combineImagesWithTextDataForCloth = async (
   const uploadedUrls: string[] = [];
 
   try {
-    if (!req.body?.data) {
+    const rawData = req.body?.data;
+
+    if (rawData === undefined || rawData === null || rawData === "") {
       return res.status(400).json({
         success: false,
         message: "Missing product payload in req.body.data",
       });
     }
 
-    const parsedData: IProductCreatePayload = JSON.parse(req.body.data);
+    const parsedData: IProductCreatePayload =
+      typeof rawData === "string" ? JSON.parse(rawData) : rawData;
+
+    const existingImages = Array.isArray(parsedData.images)
+      ? parsedData.images
+      : [];
+
+    // No files received: attach data directly to req.body without R2 upload work
+    if (files.length === 0) {
+      const dataOnlyPayload: IProductCreatePayload = {
+        ...parsedData,
+        images: existingImages,
+      };
+
+      req.body = {
+        ...dataOnlyPayload,
+        body: dataOnlyPayload,
+      };
+
+      return next();
+    }
+
     const folderPrefix = `fcb/cloth/${(parsedData.category || "general")
       .toLowerCase()
       .trim()
@@ -60,9 +83,6 @@ const combineImagesWithTextDataForCloth = async (
       }
     }
 
-    const existingImages = Array.isArray(parsedData.images)
-      ? parsedData.images
-      : [];
     const finalPayload: IProductCreatePayload = {
       ...parsedData,
       images: [...existingImages, ...uploadedUrls],
